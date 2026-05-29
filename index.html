@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trans Obra">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trans Obra">
+<title>Trans Obra · Gestão Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════ */
+:root {
+  --k: #000000;
+  --k1: #0f1110;
+  --k2: #181b19;
+  --k3: #202621;
+  --k4: #2c312d;
+  --g: #8D8F8F;
+  --gl: #B8BABA;
+  --w: #FFFFFF;
+  --off: #F4F5F4;
+  --grn: #4CAF7D;
+  --grn2: #2d7a52;
+  --grn3: rgba(76,175,125,0.12);
+  --ylw: #F5A623;
+  --red: #E53935;
+  --blu: #2979FF;
+  --pur: #7C3AED;
+  --r: 14px;
+  --rs: 9px;
+  --rss: 6px;
+  --nav-h: 66px;
+}
+
+/* ════════════════════════════════════════════
+   RESET / BASE
+════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--k);
+  color:var(--w);
+  min-height:100dvh;
+  max-width:430px;
+  margin:0 auto;
+  overflow-x:hidden;
+  position:relative;
+}
+button{font-family:'DM Sans',sans-serif;}
+input,select,textarea{font-family:'DM Sans',sans-serif;}
+::-webkit-scrollbar{width:0;height:0;}
+
+/* ════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════ */
+.hdr{
+  background:var(--k);
+  border-bottom:1px solid var(--k3);
+  height:56px;
+  padding:0 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;
+  backdrop-filter:blur(12px);
+}
+.logo{
+  font-family:'Anton',sans-serif;
+  font-size:21px;letter-spacing:1.5px;
+  line-height:1;
+}
+.logo-grn{color:var(--grn);}
+.hdr-right{display:flex;align-items:center;gap:8px;}
+.icon-btn{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--k3);border:none;cursor:pointer;
+  color:var(--gl);font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;transition:background .15s,color .15s;
+}
+.icon-btn:active{background:var(--k4);}
+.icon-btn.grn{color:var(--grn);}
+.notif-dot{
+  position:absolute;top:6px;right:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--grn);border:1.5px solid var(--k);
+}
+
+/* ════════════════════════════════════════════
+   META STRIP
+════════════════════════════════════════════ */
+.meta-strip{
+  background:var(--k2);
+  border-bottom:1px solid var(--k3);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.ms-label{font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap;}
+.ms-val{
+  font-family:'Anton',sans-serif;font-size:15px;
+  white-space:nowrap;
+}
+.ms-val .hi{color:var(--grn);}
+.ms-track{
+  flex:1;height:5px;background:var(--k4);border-radius:3px;overflow:hidden;
+}
+.ms-fill{
+  height:100%;background:var(--grn);border-radius:3px;
+  transition:width .8s cubic-bezier(.4,0,.2,1);
+}
+.ms-pct{
+  font-family:'Anton',sans-serif;font-size:14px;color:var(--grn);
+  white-space:nowrap;
+}
+
+/* ════════════════════════════════════════════
+   BOTTOM NAV
+════════════════════════════════════════════ */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:var(--k1);border-top:1px solid var(--k3);
+  display:flex;z-index:500;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.nb{
+  flex:1;background:none;border:none;cursor:pointer;
+  padding:10px 2px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--k4);font-size:8.5px;text-transform:uppercase;letter-spacing:.8px;
+  transition:color .15s;
+}
+.nb i{font-size:19px;transition:color .15s;}
+.nb.on{color:var(--grn);}
+.nb .pip{width:4px;height:4px;border-radius:50%;background:var(--grn);display:none;}
+.nb.on .pip{display:block;}
+
+/* ════════════════════════════════════════════
+   PAGES
+════════════════════════════════════════════ */
+.pg{display:none;padding:16px 14px calc(var(--nav-h) + 16px);animation:pgIn .2s ease;}
+.pg.on{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ════════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+════════════════════════════════════════════ */
+.sec{
+  font-family:'Anton',sans-serif;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--g);margin:20px 0 9px;
+}
+.sec:first-child{margin-top:0;}
+.ttl{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.3px;}
+
+/* ════════════════════════════════════════════
+   CARDS
+════════════════════════════════════════════ */
+.card{
+  background:var(--k2);border:1px solid var(--k3);
+  border-radius:var(--r);padding:15px;margin-bottom:9px;
+}
+.card-k{
+  background:var(--k1);border:1px solid var(--k3);
+  border-radius:var(--r);padding:15px;margin-bottom:9px;
+}
+
+/* ════════════════════════════════════════════
+   KPI GRID
+════════════════════════════════════════════ */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;}
+.kpi{
+  background:var(--k1);border:1px solid var(--k3);
+  border-radius:var(--r);padding:14px 13px 11px;
+  position:relative;overflow:hidden;
+}
+.kpi::after{
+  content:'';position:absolute;
+  bottom:-8px;right:-8px;
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(255,255,255,0.02);
+}
+.kl{font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.kv{font-family:'Anton',sans-serif;font-size:26px;line-height:1;letter-spacing:-0.5px;}
+.kv.g{color:var(--grn);}
+.kv.y{color:var(--ylw);}
+.kv.b{color:var(--blu);}
+.kv.p{color:var(--pur);}
+.ks{font-size:10px;color:var(--g);margin-top:3px;}
+
+/* ════════════════════════════════════════════
+   PROGRESS
+════════════════════════════════════════════ */
+.pbar{background:var(--k4);border-radius:4px;height:5px;overflow:hidden;margin-top:4px;}
+.pfill{height:100%;border-radius:4px;background:var(--grn);transition:width .7s cubic-bezier(.4,0,.2,1);}
+.pfill.b{background:var(--blu);}
+.pfill.y{background:var(--ylw);}
+.pfill.p{background:var(--pur);}
+.prow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.prow:last-child{margin-bottom:0;}
+.plbl{font-size:11px;color:var(--gl);width:68px;flex-shrink:0;text-align:right;}
+.ptrk{flex:1;background:var(--k4);border-radius:3px;height:6px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;background:var(--grn);}
+.pval{font-size:11px;font-weight:700;min-width:34px;}
+
+/* ════════════════════════════════════════════
+   CHIPS
+════════════════════════════════════════════ */
+.chip{
+  display:inline-flex;align-items:center;
+  font-size:9.5px;font-weight:700;letter-spacing:.5px;
+  border-radius:100px;padding:3px 9px;text-transform:uppercase;
+}
+.cg{background:rgba(76,175,125,.15);color:var(--grn);}
+.cb{background:rgba(41,121,255,.15);color:#82aeff;}
+.cy{background:rgba(245,166,35,.15);color:var(--ylw);}
+.cr{background:rgba(229,57,53,.15);color:#ef9a9a;}
+.cp{background:rgba(124,58,237,.15);color:#c4b5fd;}
+.ck{background:rgba(255,255,255,.07);color:var(--gl);}
+
+/* ════════════════════════════════════════════
+   CHECKLIST
+════════════════════════════════════════════ */
+.ci{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:10px 0;border-bottom:1px solid var(--k3);cursor:pointer;
+}
+.ci:last-child{border-bottom:none;padding-bottom:0;}
+.ci:first-child{padding-top:0;}
+.cb2{
+  width:22px;height:22px;border-radius:6px;border:1.5px solid var(--k4);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:11px;color:transparent;
+  transition:all .15s;
+}
+.cb2.on{background:var(--grn);border-color:var(--grn);color:var(--k);}
+.ct{font-size:12.5px;color:rgba(255,255,255,.82);flex:1;line-height:1.45;margin-top:1px;}
+.ct.done{text-decoration:line-through;color:var(--g);}
+
+/* ════════════════════════════════════════════
+   VISIT CARDS
+════════════════════════════════════════════ */
+.vc{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--k2);border:1px solid var(--k3);
+  border-left:3px solid var(--k4);
+  border-radius:var(--r);padding:12px 13px;
+  margin-bottom:8px;cursor:pointer;
+  transition:transform .1s,border-left-color .1s;
+}
+.vc:active{transform:scale(.98);}
+.vc.s1{border-left-color:var(--grn);}
+.vc.s2{border-left-color:var(--ylw);}
+.vc.s3{border-left-color:var(--red);}
+.vi{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--k3);color:var(--grn);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.vn{font-size:13px;font-weight:600;}
+.va{font-size:11px;color:var(--g);margin-top:2px;}
+.vm{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap;}
+
+/* ════════════════════════════════════════════
+   CLIENT ROWS
+════════════════════════════════════════════ */
+.cr2{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 0;border-bottom:1px solid var(--k3);cursor:pointer;
+}
+.cr2:last-child{border-bottom:none;padding-bottom:0;}
+.cr2:first-child{padding-top:0;}
+.av{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--k3);display:flex;align-items:center;justify-content:center;
+  font-family:'Anton',sans-serif;font-size:13px;color:var(--grn);flex-shrink:0;
+}
+.cn{font-size:13px;font-weight:600;}
+.ci2{font-size:11px;color:var(--g);margin-top:1px;}
+.cv{font-family:'Anton',sans-serif;font-size:13px;text-align:right;}
+.cvs{font-size:10px;color:var(--g);font-weight:400;display:block;font-family:'DM Sans',sans-serif;}
+
+/* ════════════════════════════════════════════
+   AGENDA
+════════════════════════════════════════════ */
+.ai{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--k2);border:1px solid var(--k3);
+  border-radius:var(--r);padding:12px 13px;margin-bottom:8px;cursor:pointer;
+}
+.at{font-family:'Anton',sans-serif;font-size:12px;color:var(--g);width:38px;flex-shrink:0;text-align:center;padding-top:2px;}
+.adot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.al{font-size:13px;font-weight:600;}
+.as{font-size:11px;color:var(--g);margin-top:2px;}
+.dayh{
+  font-family:'Anton',sans-serif;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--g);
+  padding:14px 0 7px;
+}
+
+/* ════════════════════════════════════════════
+   REATIVAÇÃO
+════════════════════════════════════════════ */
+.rr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--k3);}
+.rr:last-child{border-bottom:none;padding-bottom:0;}
+.rr:first-child{padding-top:0;}
+.rd{
+  font-family:'Anton',sans-serif;font-size:10px;
+  border-radius:var(--rss);padding:4px 9px;flex-shrink:0;
+}
+.rd30{background:rgba(41,121,255,.15);color:#82aeff;}
+.rd60{background:rgba(245,166,35,.15);color:var(--ylw);}
+.rd90{background:rgba(229,57,53,.15);color:#ef9a9a;}
+.wbtn{
+  background:rgba(37,211,102,.12);border:none;border-radius:8px;
+  padding:7px 10px;cursor:pointer;color:#25D366;font-size:14px;flex-shrink:0;
+}
+
+/* ════════════════════════════════════════════
+   FUNIL
+════════════════════════════════════════════ */
+.funnel{display:flex;flex-direction:column;gap:3px;margin-bottom:10px;}
+.fs{
+  border-radius:var(--rs);padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;position:relative;overflow:hidden;
+  border-left:3px solid transparent;
+  transition:filter .15s;
+}
+.fs:active{filter:brightness(1.12);}
+.fs1{background:rgba(76,175,125,.1);border-left-color:var(--grn);}
+.fs2{background:rgba(41,121,255,.1);border-left-color:var(--blu);}
+.fs3{background:rgba(245,166,35,.1);border-left-color:var(--ylw);}
+.fs4{background:rgba(124,58,237,.1);border-left-color:var(--pur);}
+.fs5{background:rgba(76,175,125,.18);border-left-color:var(--grn2);}
+.fl{font-size:13px;font-weight:600;}
+.fb{font-size:11px;color:var(--g);margin-top:2px;}
+.fv{font-family:'Anton',sans-serif;font-size:18px;text-align:right;}
+.fvs{font-size:9px;color:var(--g);text-align:right;}
+
+/* ════════════════════════════════════════════
+   PIPELINE STEPS
+════════════════════════════════════════════ */
+.step{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--k3);}
+.step:last-child{border-bottom:none;padding-bottom:0;}
+.step:first-child{padding-top:0;}
+.sn{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Anton',sans-serif;font-size:14px;color:var(--k);
+  flex-shrink:0;margin-top:1px;
+}
+.sn.g{background:var(--grn);}
+.sn.b{background:var(--blu);}
+.sn.y{background:var(--ylw);}
+.sn.p{background:var(--pur);}
+.sn.r{background:var(--red);}
+.stl{font-size:13px;font-weight:700;margin-bottom:4px;}
+.std{font-size:12px;color:var(--g);line-height:1.55;}
+.schips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+
+/* ════════════════════════════════════════════
+   ROTINA
+════════════════════════════════════════════ */
+.rot{
+  background:var(--k2);border:1px solid var(--k3);
+  border-radius:var(--r);overflow:hidden;margin-bottom:9px;
+}
+.roth{
+  padding:13px 15px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;user-select:none;
+}
+.rotd{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.rott{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.5px;flex:1;}
+.rots{font-size:11px;color:var(--g);}
+.rota{font-size:11px;color:var(--g);transition:transform .2s;}
+.rota.open{transform:rotate(180deg);}
+.rotb{padding:0 15px 13px;display:none;}
+.rotb.open{display:block;}
+.ri{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:7px 0;border-bottom:1px solid var(--k3);
+  font-size:12px;color:rgba(255,255,255,.75);line-height:1.5;
+}
+.ri:last-child{border-bottom:none;padding-bottom:0;}
+.rid{width:5px;height:5px;border-radius:50%;background:var(--grn);flex-shrink:0;margin-top:6px;}
+.rid.g{background:var(--g);}
+
+/* ════════════════════════════════════════════
+   SCRIPTS / OBJEÇÕES
+════════════════════════════════════════════ */
+.sbox{
+  background:rgba(76,175,125,.07);border:1px solid rgba(76,175,125,.18);
+  border-radius:var(--rs);padding:14px 15px;margin-bottom:8px;
+}
+.slbl{font-family:'Anton',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--grn);margin-bottom:7px;}
+.stxt{font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.7;font-style:italic;}
+.ocard{
+  background:var(--k2);border:1px solid var(--k3);
+  border-radius:var(--rs);padding:13px 14px;margin-bottom:7px;cursor:pointer;
+}
+.oq{font-size:13px;font-weight:600;display:flex;align-items:flex-start;gap:8px;}
+.oqi{color:var(--red);flex-shrink:0;font-style:normal;}
+.oa{
+  font-size:12px;color:var(--g);line-height:1.6;
+  display:none;padding-top:9px;margin-top:9px;
+  border-top:1px solid var(--k3);
+}
+.oa.open{display:block;}
+
+/* ════════════════════════════════════════════
+   SEMANA VISUAL
+════════════════════════════════════════════ */
+.swk{display:flex;gap:5px;margin-bottom:14px;}
+.sdc{flex:1;}
+.sdn{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g);text-align:center;margin-bottom:5px;}
+.sdd{
+  background:var(--k2);border:1px solid var(--k3);
+  border-radius:var(--rs);padding:8px 4px;text-align:center;
+}
+.sdd.hoje{background:rgba(76,175,125,.1);border-color:rgba(76,175,125,.3);}
+.sdd.sab{background:rgba(245,166,35,.08);border-color:rgba(245,166,35,.2);}
+.sdic{font-size:15px;}
+.sdat{font-size:8px;color:var(--g);margin-top:3px;line-height:1.3;}
+.sdat.g{color:var(--grn);}
+.sdat.y{color:var(--ylw);}
+
+/* ════════════════════════════════════════════
+   HERO META
+════════════════════════════════════════════ */
+.hero{
+  background:linear-gradient(150deg,var(--k2) 0%,var(--k) 65%);
+  border-bottom:1px solid var(--k3);
+  padding:22px 16px 20px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-50px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  border:35px solid rgba(76,175,125,.05);pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-30px;left:-20px;
+  width:120px;height:120px;border-radius:50%;
+  border:25px solid rgba(76,175,125,.04);pointer-events:none;
+}
+.heb{font-family:'Anton',sans-serif;font-size:9px;letter-spacing:3px;color:var(--grn);text-transform:uppercase;margin-bottom:5px;}
+.hett{font-family:'Anton',sans-serif;font-size:28px;line-height:1.05;letter-spacing:.3px;}
+.hett em{color:var(--grn);font-style:normal;}
+.hes{font-size:12px;color:var(--g);line-height:1.55;margin-top:7px;max-width:320px;}
+.hem{display:flex;gap:16px;margin-top:18px;}
+.hek{}
+.hekv{font-family:'Anton',sans-serif;font-size:20px;color:var(--grn);letter-spacing:-.5px;}
+.hekl{font-size:9.5px;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-top:1px;}
+.hediv{width:1px;background:var(--k3);}
+
+/* ════════════════════════════════════════════
+   TABS (PROCESSO)
+════════════════════════════════════════════ */
+.tabs{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  background:var(--k2);border-bottom:1px solid var(--k3);
+  position:sticky;top:56px;z-index:400;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex-shrink:0;padding:11px 15px 9px;
+  font-family:'Anton',sans-serif;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--g);cursor:pointer;border:none;background:none;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;
+}
+.tab.on{color:var(--grn);border-bottom-color:var(--grn);}
+
+/* ════════════════════════════════════════════
+   PROCESSO PAGES
+════════════════════════════════════════════ */
+.tpg{display:none;padding:14px 14px calc(var(--nav-h) + 14px);animation:pgIn .2s ease;}
+.tpg.on{display:block;}
+
+/* ════════════════════════════════════════════
+   WELCOME
+════════════════════════════════════════════ */
+.wband{
+  background:var(--k2);margin:-16px -14px 14px;
+  padding:18px 16px 16px;border-bottom:1px solid var(--k3);
+}
+.wdate{font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:1.2px;}
+.wname{font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.5px;margin-top:3px;}
+.wname em{color:var(--grn);font-style:normal;}
+
+/* ════════════════════════════════════════════
+   STREAK
+════════════════════════════════════════════ */
+.streak{display:flex;gap:5px;margin-top:4px;}
+.sd{
+  flex:1;height:26px;border-radius:5px;
+  background:var(--k3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+}
+.sd.done{background:var(--grn);color:var(--k);}
+.sd.now{background:var(--k);color:var(--grn);outline:1.5px solid var(--grn);}
+
+/* ════════════════════════════════════════════
+   MODAL
+════════════════════════════════════════════ */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.65);z-index:900;
+  align-items:flex-end;justify-content:center;
+}
+.modal.open{display:flex;}
+.mbox{
+  background:var(--k2);border-radius:20px 20px 0 0;
+  padding:18px 16px 40px;width:100%;max-width:430px;
+  animation:sup .25s cubic-bezier(.4,0,.2,1);
+  border-top:1px solid var(--k3);
+  max-height:90dvh;overflow-y:auto;
+}
+@keyframes sup{from{transform:translateY(50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.mhandle{width:34px;height:4px;background:var(--k4);border-radius:2px;margin:0 auto 16px;}
+.mttl{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:.3px;margin-bottom:15px;}
+.fg{margin-bottom:12px;}
+.fl2{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--g);margin-bottom:5px;display:block;}
+.fi{
+  width:100%;background:var(--k3);border:1.5px solid transparent;
+  border-radius:var(--rs);padding:11px 13px;
+  font-size:13.5px;color:var(--w);outline:none;
+  transition:border-color .15s,background .15s;
+}
+.fi:focus{border-color:var(--grn);background:var(--k4);}
+select.fi option{background:var(--k3);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.btn{
+  width:100%;border:none;border-radius:var(--rs);
+  padding:13px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:1px;
+  cursor:pointer;margin-top:5px;transition:all .15s;
+}
+.btn-p{background:var(--grn);color:var(--k);}
+.btn-p:active{background:var(--grn2);}
+.btn-o{background:transparent;color:var(--gl);border:1.5px solid var(--k4);}
+.btn-o:active{background:var(--k3);}
+.photo-area{
+  background:var(--k3);border:1.5px dashed var(--k4);
+  border-radius:var(--rs);height:100px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;color:var(--g);font-size:12px;margin-bottom:10px;
+}
+.photo-area i{font-size:24px;color:var(--k4);}
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+.toast{
+  position:fixed;top:66px;left:50%;
+  transform:translateX(-50%) translateY(-55px);
+  background:var(--k2);border:1px solid var(--k3);
+  color:var(--w);padding:9px 18px;border-radius:100px;
+  font-size:12.5px;z-index:999;
+  transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;
+  opacity:0;white-space:nowrap;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast i{margin-right:6px;color:var(--grn);}
+
+/* ════════════════════════════════════════════
+   FAB
+════════════════════════════════════════════ */
+.fab{
+  position:fixed;bottom:80px;right:18px;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--grn);border:none;
+  color:var(--k);font-size:20px;
+  cursor:pointer;z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(76,175,125,.38);
+  transition:transform .1s,box-shadow .1s;
+}
+.fab:active{transform:scale(.9);box-shadow:0 2px 8px rgba(76,175,125,.25);}
+
+/* ════════════════════════════════════════════
+   BAR CHART
+════════════════════════════════════════════ */
+.bchart{margin-top:6px;}
+
+/* ════════════════════════════════════════════
+   MISC
+════════════════════════════════════════════ */
+.div{height:1px;background:var(--k3);margin:14px 0;}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--k3);border:1px solid var(--k4);border-radius:var(--rs);
+  padding:11px 10px;cursor:pointer;color:var(--gl);font-size:12px;font-weight:600;
+  transition:background .15s;
+}
+.qbtn:active{background:var(--k4);}
+.qbtn i{font-size:15px;}
+.qbtn .qg{color:#25D366;}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="logo">TRANS<span class="logo-grn">OBRA</span></div>
+  <div class="hdr-right">
+    <button class="icon-btn grn" onclick="openModal('m-visita')"><i class="fas fa-plus"></i></button>
+    <button class="icon-btn" onclick="showToast('3 notificações pendentes')">
+      <i class="fas fa-bell"></i>
+      <span class="notif-dot"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ META STRIP ══ -->
+<div class="meta-strip">
+  <div>
+    <div class="ms-label">Meta Jun</div>
+    <div class="ms-val"><span class="hi">R$28.400</span> / R$70k</div>
+  </div>
+  <div class="ms-track"><div class="ms-fill" style="width:40.6%"></div></div>
+  <div class="ms-pct">40%</div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="tmsg"></span></div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: DASHBOARD
+══════════════════════════════════════════ -->
+<div class="pg on" id="pg-home">
+  <div class="wband">
+    <div class="wdate" id="wdate">QUINTA-FEIRA, 28 DE MAIO</div>
+    <div class="wname">BOM DIA, <em>VENDEDOR!</em> 💪</div>
+  </div>
+
+  <div class="sec">Meta Diária</div>
+  <div class="kgrid">
+    <div class="kpi">
+      <div class="kl">Visitas Hoje</div>
+      <div class="kv g">2<small style="font-size:15px;color:var(--g);font-family:'DM Sans'">/4</small></div>
+      <div class="ks">mín. 4 por dia</div>
+      <div class="pbar"><div class="pfill" style="width:50%"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Contatos Hoje</div>
+      <div class="kv y">6<small style="font-size:15px;color:var(--g);font-family:'DM Sans'">/10</small></div>
+      <div class="ks">WhatsApp + ligação</div>
+      <div class="pbar"><div class="pfill b" style="width:60%"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Reativações</div>
+      <div class="kv p">3<small style="font-size:15px;color:var(--g);font-family:'DM Sans'">/15sem</small></div>
+      <div class="ks">na semana</div>
+      <div class="pbar"><div class="pfill p" style="width:20%"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Orçamentos</div>
+      <div class="kv g">5</div>
+      <div class="ks">enviados hoje</div>
+      <div class="pbar"><div class="pfill" style="width:75%"></div></div>
+    </div>
+  </div>
+
+  <div class="sec">Semana Atual</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="ttl">Produtividade</div>
+      <span class="chip cg">Semana 4</span>
+    </div>
+    <div class="streak">
+      <div class="sd done">Seg</div>
+      <div class="sd done">Ter</div>
+      <div class="sd done">Qua</div>
+      <div class="sd now">Qui</div>
+      <div class="sd">Sex</div>
+      <div class="sd">Sáb</div>
+    </div>
+    <div style="margin-top:13px;" class="bchart">
+      <div class="prow"><div class="plbl">Visitas</div><div class="ptrk"><div class="pf" style="width:40%"></div></div><div class="pval g" style="color:var(--grn)">8/20</div></div>
+      <div class="prow"><div class="plbl">Contatos</div><div class="ptrk"><div class="pf b" style="width:24%;background:var(--blu)"></div></div><div class="pval" style="color:var(--blu)">12/50</div></div>
+      <div class="prow"><div class="plbl">Reat.</div><div class="ptrk"><div class="pf p" style="width:20%;background:var(--pur)"></div></div><div class="pval" style="color:var(--pur)">3/15</div></div>
+    </div>
+  </div>
+
+  <div class="sec">Checklist do Dia</div>
+  <div class="card" id="chk-home">
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2 on"><i class="fas fa-check"></i></div>
+      <div class="ct done">Planejou as obras a visitar</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2"><i class="fas fa-check"></i></div>
+      <div class="ct">Realizou mínimo 4 visitas presenciais</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2 on"><i class="fas fa-check"></i></div>
+      <div class="ct done">Enviou apresentação comercial</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2"><i class="fas fa-check"></i></div>
+      <div class="ct">10 contatos via WhatsApp / ligação</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2 on"><i class="fas fa-check"></i></div>
+      <div class="ct done">Follow-up de todos os orçamentos</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2"><i class="fas fa-check"></i></div>
+      <div class="ct">Reativação de clientes inativos</div>
+    </div>
+    <div class="ci" onclick="chk(this)">
+      <div class="cb2"><i class="fas fa-check"></i></div>
+      <div class="ct">Atualizou CRM / registros do dia</div>
+    </div>
+  </div>
+
+  <div class="sec">Ações Rápidas</div>
+  <div class="gr2">
+    <div class="qbtn" onclick="openModal('m-visita')"><i class="fas fa-hard-hat"></i>Nova Visita</div>
+    <div class="qbtn" onclick="openModal('m-cliente')"><i class="fas fa-user-plus"></i>Novo Cliente</div>
+    <div class="qbtn" onclick="showToast('Orçamento aberto')"><i class="fas fa-file-invoice"></i>Orçamento</div>
+    <div class="qbtn" onclick="showToast('WhatsApp abrindo...')"><i class="fab fa-whatsapp qg"></i>Contato</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: OBRAS / VISITAS
+══════════════════════════════════════════ -->
+<div class="pg" id="pg-obras">
+  <div class="sec" style="margin-top:0;">Hoje — <span id="hj-data">28 Mai</span></div>
+
+  <div class="vc s1" onclick="openModal('m-vdet')">
+    <div class="vi"><i class="fas fa-hard-hat"></i></div>
+    <div style="flex:1">
+      <div class="vn">Construtora Norte</div>
+      <div class="va"><i class="fas fa-map-marker-alt" style="font-size:9px;margin-right:3px"></i>R. das Palmeiras, 1200 — Jardim Atlântico</div>
+      <div class="vm"><span class="chip cg">Visitado</span><span style="font-size:10px;color:var(--g)">08:30 · Orçamento gerado</span></div>
+    </div>
+  </div>
+
+  <div class="vc s2">
+    <div class="vi"><i class="fas fa-building"></i></div>
+    <div style="flex:1">
+      <div class="vn">Eng. Carlos Melo</div>
+      <div class="va"><i class="fas fa-map-marker-alt" style="font-size:9px;margin-right:3px"></i>Av. Epitácio Pessoa, 780</div>
+      <div class="vm"><span class="chip cy">Em andamento</span><span style="font-size:10px;color:var(--g)">10:15</span></div>
+    </div>
+  </div>
+
+  <div class="vc" onclick="openModal('m-visita')" style="border-left-color:var(--k4);opacity:.7">
+    <div class="vi" style="background:var(--k3);color:var(--g)"><i class="fas fa-plus"></i></div>
+    <div style="flex:1"><div class="vn" style="color:var(--g)">Adicionar visita</div><div class="va">Registrar nova obra</div></div>
+  </div>
+
+  <div class="sec">Semana — Histórico</div>
+
+  <div class="vc s1">
+    <div class="vi"><i class="fas fa-warehouse"></i></div>
+    <div style="flex:1">
+      <div class="vn">RG Empreendimentos</div>
+      <div class="va">Condomínio Villagio · Seg 26/05</div>
+      <div class="vm"><span class="chip cg">Fechado</span><span style="font-size:10px;color:var(--g)">Locação R$ 3.200</span></div>
+    </div>
+  </div>
+
+  <div class="vc s1">
+    <div class="vi"><i class="fas fa-tools"></i></div>
+    <div style="flex:1">
+      <div class="vn">JPF Construções</div>
+      <div class="va">Rua Desembargador Souto · Ter 27/05</div>
+      <div class="vm"><span class="chip cg">Fechado</span><span style="font-size:10px;color:var(--g)">Locação R$ 5.000</span></div>
+    </div>
+  </div>
+
+  <div class="vc s3">
+    <div class="vi"><i class="fas fa-times"></i></div>
+    <div style="flex:1">
+      <div class="vn">Obra Municipal KM 12</div>
+      <div class="va">Estrada Velha da Torre · Ter 27/05</div>
+      <div class="vm"><span class="chip cr">Sem interesse</span><span style="font-size:10px;color:var(--g)">Prazo incompatível</span></div>
+    </div>
+  </div>
+
+  <div class="sec">Checklist por Visita</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">
+      <div class="ttl">Construtora Norte</div>
+      <span class="chip cg">Hoje</span>
+    </div>
+    <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">📷 Foto da obra tirada</div></div>
+    <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">🔧 Equipamentos identificados</div></div>
+    <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">👤 Contato do responsável coletado</div></div>
+    <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">📝 Necessidade da obra registrada</div></div>
+    <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">📤 Apresentação comercial enviada</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: CLIENTES
+══════════════════════════════════════════ -->
+<div class="pg" id="pg-clientes">
+  <input class="fi" placeholder="🔍  Buscar clientes..." style="margin-bottom:12px;" oninput="filterCli(this.value)">
+
+  <div class="sec" style="margin-top:0;">Reativação Urgente</div>
+  <div class="card">
+    <div class="rr">
+      <div class="rd rd90">90 dias</div>
+      <div style="flex:1"><div class="cn">Márcio Andrade — Empreiteira MA</div><div class="ci2">Último contato: 25/fev · R$ 8.500</div></div>
+      <button class="wbtn" onclick="showToast('WhatsApp Márcio aberto')"><i class="fab fa-whatsapp"></i></button>
+    </div>
+    <div class="rr">
+      <div class="rd rd60">60 dias</div>
+      <div style="flex:1"><div class="cn">Construtora Horizonte</div><div class="ci2">Último contato: 27/mar · R$ 5.200</div></div>
+      <button class="wbtn" onclick="showToast('WhatsApp Horizonte aberto')"><i class="fab fa-whatsapp"></i></button>
+    </div>
+    <div class="rr">
+      <div class="rd rd30">30 dias</div>
+      <div style="flex:1"><div class="cn">Eng. Fernanda Lima</div><div class="ci2">Último contato: 27/abr · Orçamento aberto</div></div>
+      <button class="wbtn" onclick="showToast('WhatsApp Fernanda aberto')"><i class="fab fa-whatsapp"></i></button>
+    </div>
+  </div>
+
+  <div class="sec">Clientes Ativos</div>
+  <div class="card" id="lista-cli">
+    <div class="cr2">
+      <div class="av">CN</div>
+      <div style="flex:1"><div class="cn">Construtora Norte</div><div class="ci2">Ricardo Souza · (83) 99801-2233</div></div>
+      <div class="cv">R$ 12.800<span class="cvs">locação ativa</span></div>
+    </div>
+    <div class="cr2">
+      <div class="av">RG</div>
+      <div style="flex:1"><div class="cn">RG Empreendimentos</div><div class="ci2">Ana Paula · (83) 98712-0011</div></div>
+      <div class="cv">R$ 3.200<span class="cvs">novo contrato</span></div>
+    </div>
+    <div class="cr2">
+      <div class="av">EM</div>
+      <div style="flex:1"><div class="cn">Eng. Carlos Melo</div><div class="ci2">Carlos · (83) 99655-4478</div></div>
+      <div class="cv">R$ 7.400<span class="cvs">negociação</span></div>
+    </div>
+    <div class="cr2">
+      <div class="av">JP</div>
+      <div style="flex:1"><div class="cn">JPF Construções</div><div class="ci2">João Pedro · (83) 99124-3355</div></div>
+      <div class="cv">R$ 5.000<span class="cvs">locação ativa</span></div>
+    </div>
+    <div class="cr2">
+      <div class="av">HZ</div>
+      <div style="flex:1"><div class="cn">Construtora Horizonte</div><div class="ci2">Paulo Maia · (83) 99345-1122</div></div>
+      <div class="cv">R$ 5.200<span class="cvs" style="color:var(--ylw)">60 dias inativo</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: AGENDA
+══════════════════════════════════════════ -->
+<div class="pg" id="pg-agenda">
+  <div class="dayh">Hoje — Quinta, 28 Mai</div>
+
+  <div class="ai">
+    <div class="at">08:30</div>
+    <div class="adot" style="background:var(--grn)"></div>
+    <div style="flex:1"><div class="al">Visita Construtora Norte</div><div class="as">R. das Palmeiras, 1200 · Ricardo Souza</div></div>
+    <span class="chip cg">Feito</span>
+  </div>
+  <div class="ai">
+    <div class="at">10:15</div>
+    <div class="adot" style="background:var(--ylw)"></div>
+    <div style="flex:1"><div class="al">Visita Eng. Carlos Melo</div><div class="as">Av. Epitácio Pessoa, 780</div></div>
+    <span class="chip cy">Agora</span>
+  </div>
+  <div class="ai">
+    <div class="at">14:00</div>
+    <div class="adot" style="background:var(--blu)"></div>
+    <div style="flex:1"><div class="al">Reativação de Carteira</div><div class="as">Clientes 30/60/90 dias · Bloco de 1h</div></div>
+    <span class="chip cb">Bloqueado</span>
+  </div>
+  <div class="ai">
+    <div class="at">15:30</div>
+    <div class="adot" style="background:var(--ylw)"></div>
+    <div style="flex:1"><div class="al">Follow-up Orçamentos</div><div class="as">5 orçamentos em aberto</div></div>
+    <span class="chip cy">Pendente</span>
+  </div>
+  <div class="ai" onclick="openModal('m-agenda')" style="opacity:.6">
+    <div class="at" style="color:var(--grn)"><i class="fas fa-plus"></i></div>
+    <div class="adot" style="background:transparent;border:1.5px dashed var(--k4)"></div>
+    <div style="flex:1"><div class="al" style="color:var(--g);font-weight:400">Adicionar compromisso</div></div>
+  </div>
+
+  <div class="dayh">Amanhã — Sexta, 29 Mai</div>
+  <div class="ai">
+    <div class="at">08:30</div>
+    <div class="adot" style="background:var(--k4)"></div>
+    <div style="flex:1"><div class="al">Visita Obra Tambiá</div><div class="as">R. Desembargador Souto, 300</div></div>
+    <span class="chip ck">Agendado</span>
+  </div>
+  <div class="ai">
+    <div class="at">11:00</div>
+    <div class="adot" style="background:var(--k4)"></div>
+    <div style="flex:1"><div class="al">Reunião JPF — Fechar Proposta</div><div class="as">R$ 5.000 · João Pedro</div></div>
+    <span class="chip ck">Agendado</span>
+  </div>
+  <div class="ai">
+    <div class="at">14:00</div>
+    <div class="adot" style="background:var(--k4)"></div>
+    <div style="flex:1"><div class="al">Visitas em Campo</div><div class="as">Prospecção área Sul · 3 obras mapeadas</div></div>
+    <span class="chip ck">Agendado</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PROCESSO COMERCIAL
+══════════════════════════════════════════ -->
+<div class="pg" id="pg-processo">
+
+  <!-- HERO -->
+  <div class="hero" style="margin:-16px -14px 0;">
+    <div class="heb">Meta Junho 2025</div>
+    <div class="hett">PROCESSO<br><em>COMERCIAL</em></div>
+    <div class="hes">Metodologia completa para faturar R$ 70.000 via prospecção ativa, reativação e conversão.</div>
+    <div class="hem">
+      <div class="hek"><div class="hekv">R$70k</div><div class="hekl">Meta mês</div></div>
+      <div class="hediv"></div>
+      <div class="hek"><div class="hekv">4</div><div class="hekl">Visitas/dia</div></div>
+      <div class="hediv"></div>
+      <div class="hek"><div class="hekv">10</div><div class="hekl">Contatos/dia</div></div>
+      <div class="hediv"></div>
+      <div class="hek"><div class="hekv">15</div><div class="hekl">Reat./sem</div></div>
+    </div>
+  </div>
+
+  <!-- TABS PROCESSO -->
+  <div class="tabs" style="position:sticky;top:56px;">
+    <button class="tab on" onclick="showTab('t-funil',this)">Funil</button>
+    <button class="tab" onclick="showTab('t-etapas',this)">Etapas</button>
+    <button class="tab" onclick="showTab('t-rotina',this)">Rotina</button>
+    <button class="tab" onclick="showTab('t-metas',this)">Metas</button>
+    <button class="tab" onclick="showTab('t-check',this)">Checklist</button>
+    <button class="tab" onclick="showTab('t-scripts',this)">Scripts</button>
+  </div>
+
+  <!-- FUNIL -->
+  <div class="tpg on" id="t-funil">
+    <div class="sec" style="margin-top:14px;">Funil de Vendas</div>
+    <div class="funnel">
+      <div class="fs fs1" onclick="showTab('t-etapas',null,1)">
+        <div><div class="fl">1 · Prospecção</div><div class="fb">Identificar obras e construtoras</div></div>
+        <div><div class="fv" style="color:var(--grn)">∞</div><div class="fvs">leads</div></div>
+      </div>
+      <div class="fs fs2" onclick="showTab('t-etapas',null,2)">
+        <div><div class="fl">2 · Primeiro Contato</div><div class="fb">Visita, ligação ou WhatsApp</div></div>
+        <div><div class="fv" style="color:var(--blu)">10/dia</div><div class="fvs">contatos</div></div>
+      </div>
+      <div class="fs fs3" onclick="showTab('t-etapas',null,3)">
+        <div><div class="fl">3 · Orçamento</div><div class="fb">Envio e follow-up de propostas</div></div>
+        <div><div class="fv" style="color:var(--ylw)">100%</div><div class="fvs">follow-up</div></div>
+      </div>
+      <div class="fs fs4" onclick="showTab('t-etapas',null,4)">
+        <div><div class="fl">4 · Negociação</div><div class="fb">Contorno de objeções</div></div>
+        <div><div class="fv" style="color:var(--pur)">37%</div><div class="fvs">conversão</div></div>
+      </div>
+      <div class="fs fs5" onclick="showTab('t-etapas',null,5)">
+        <div><div class="fl">5 · Fechamento</div><div class="fb">Locação ativa + retenção</div></div>
+        <div><div class="fv" style="color:var(--grn)">R$70k</div><div class="fvs">meta</div></div>
+      </div>
+    </div>
+
+    <div class="sec">Fontes de Receita</div>
+    <div class="card">
+      <div class="prow" style="margin-bottom:10px;"><div class="plbl" style="width:90px;font-size:12px;color:var(--gl)">Prospecção</div><div class="ptrk"><div class="pf" style="width:45%"></div></div><div class="pval" style="color:var(--grn)">45%</div></div>
+      <div class="prow" style="margin-bottom:10px;"><div class="plbl" style="width:90px;font-size:12px;color:var(--gl)">Reativação</div><div class="ptrk"><div class="pf b" style="width:30%;background:var(--blu)"></div></div><div class="pval" style="color:var(--blu)">30%</div></div>
+      <div class="prow"><div class="plbl" style="width:90px;font-size:12px;color:var(--gl)">Base ativa</div><div class="ptrk"><div class="pf y" style="width:25%;background:var(--ylw)"></div></div><div class="pval" style="color:var(--ylw)">25%</div></div>
+    </div>
+
+    <div class="sec">Indicadores Semanais</div>
+    <div class="kgrid">
+      <div class="kpi"><div class="kl">Visitas/sem</div><div class="kv g">20</div><div class="ks">4/dia × 5 dias</div></div>
+      <div class="kpi"><div class="kl">Contatos/sem</div><div class="kv b">50</div><div class="ks">10/dia × 5 dias</div></div>
+      <div class="kpi"><div class="kl">Reativações</div><div class="kv p">15</div><div class="ks">por semana</div></div>
+      <div class="kpi"><div class="kl">Conversão</div><div class="kv g">37%</div><div class="ks">orç → locação</div></div>
+    </div>
+  </div>
+
+  <!-- ETAPAS -->
+  <div class="tpg" id="t-etapas">
+    <div class="sec" style="margin-top:14px;">Pipeline Comercial</div>
+    <div class="card">
+      <div class="step">
+        <div class="sn g">1</div>
+        <div><div class="stl">Prospecção Externa em Campo</div><div class="std">Visitar obras presencialmente, identificar equipamentos, levantar demanda e coletar contato do responsável. Mínimo de 4 obras por dia útil.</div><div class="schips"><span class="chip cg">4 visitas/dia</span><span class="chip ck">Foto da obra</span><span class="chip ck">Equipamentos</span><span class="chip ck">Contato resp.</span></div></div>
+      </div>
+      <div class="step">
+        <div class="sn b">2</div>
+        <div><div class="stl">Prospecção Interna — Contatos</div><div class="std">10 contatos diários via ligação ou WhatsApp com construtoras, engenheiros, clientes antigos e obras em andamento.</div><div class="schips"><span class="chip cb">10 contatos/dia</span><span class="chip ck">Ligação</span><span class="chip ck">WhatsApp</span></div></div>
+      </div>
+      <div class="step">
+        <div class="sn y">3</div>
+        <div><div class="stl">Envio e Follow-up de Orçamentos</div><div class="std">Enviar apresentação comercial após visita. Follow-up diário de todos os orçamentos. Nenhum orçamento sem retorno.</div><div class="schips"><span class="chip cy">Follow-up diário</span><span class="chip ck">0 sem retorno</span></div></div>
+      </div>
+      <div class="step">
+        <div class="sn p">4</div>
+        <div><div class="stl">Reativação da Carteira</div><div class="std">Ativar clientes sem locação nos últimos 30, 60 e 90 dias. Segmentar por urgência e personalizar abordagem por histórico.</div><div class="schips"><span class="chip cp">30 dias</span><span class="chip cy">60 dias</span><span class="chip cr">90 dias</span><span class="chip ck">15 reat/sem</span></div></div>
+      </div>
+      <div class="step">
+        <div class="sn g">5</div>
+        <div><div class="stl">Fechamento e Fidelização</div><div class="std">Fechar contratos, garantir entrega no prazo, manter relacionamento pós-locação e solicitar indicações. Base para recorrência.</div><div class="schips"><span class="chip cg">Contrato assinado</span><span class="chip ck">Entrega no prazo</span><span class="chip cg">Recorrência</span></div></div>
+      </div>
+    </div>
+
+    <div class="sec">Segmentação de Abordagem</div>
+    <div class="card-k">
+      <div class="step" style="padding-top:0;">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(76,175,125,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--grn);"><i class="fas fa-building"></i></div>
+        <div><div class="stl" style="font-size:12px;">Construtoras</div><div class="std">Abordagem técnica: volume, prazo e manutenção inclusa. Foco em andaimes e equipamentos de grande porte.</div></div>
+      </div>
+      <div class="step">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(41,121,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blu);"><i class="fas fa-hard-hat"></i></div>
+        <div><div class="stl" style="font-size:12px;">Engenheiros</div><div class="std">Relação de confiança e agilidade. Valoriza suporte rápido, equipamentos em dia e preço competitivo.</div></div>
+      </div>
+      <div class="step">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(245,166,35,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ylw);"><i class="fas fa-tools"></i></div>
+        <div><div class="stl" style="font-size:12px;">Empreiteiras</div><div class="std">Foco em preço e disponibilidade imediata. Crédito e parcelamento são diferenciais decisivos.</div></div>
+      </div>
+      <div class="step" style="padding-bottom:0;border-bottom:none;">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(229,57,53,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red);"><i class="fas fa-undo"></i></div>
+        <div><div class="stl" style="font-size:12px;">Clientes Inativos</div><div class="std">Abordar com novidade: novo equipamento, promoção ou projeto similar ao histórico. Evitar abordagem genérica.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROTINA -->
+  <div class="tpg" id="t-rotina">
+    <div class="sec" style="margin-top:14px;">Semana Comercial</div>
+    <div class="swk">
+      <div class="sdc"><div class="sdn">Seg</div><div class="sdd"><div class="sdic">🏗️</div><div class="sdat g">Campo</div></div></div>
+      <div class="sdc"><div class="sdn">Ter</div><div class="sdd"><div class="sdic">📞</div><div class="sdat g">Contatos</div></div></div>
+      <div class="sdc"><div class="sdn">Qua</div><div class="sdd"><div class="sdic">🏗️</div><div class="sdat g">Campo</div></div></div>
+      <div class="sdc"><div class="sdn">Qui</div><div class="sdd hoje"><div class="sdic">📋</div><div class="sdat g">Orç/Reat</div></div></div>
+      <div class="sdc"><div class="sdn">Sex</div><div class="sdd"><div class="sdic">🔁</div><div class="sdat" style="color:var(--g)">Reat.</div></div></div>
+      <div class="sdc"><div class="sdn">Sáb</div><div class="sdd sab"><div class="sdic">🔧</div><div class="sdat y">Até 12h</div></div></div>
+    </div>
+
+    <div class="rot">
+      <div class="roth" onclick="toggleRot(this)">
+        <div class="rotd" style="background:var(--grn)"></div>
+        <div><div class="rott">Segunda a Sexta</div><div class="rots">Rotina comercial diária</div></div>
+        <i class="fas fa-chevron-down rota open"></i>
+      </div>
+      <div class="rotb open">
+        <div class="ri"><div class="rid"></div><div><strong>Manhã:</strong> Prospecção externa — mín. 4 visitas presenciais em obras com checklist completo</div></div>
+        <div class="ri"><div class="rid"></div><div><strong>Manhã/Tarde:</strong> 10 contatos via ligação ou WhatsApp — construtoras, engenheiros, clientes antigos</div></div>
+        <div class="ri"><div class="rid"></div><div><strong>Tarde:</strong> Envio de orçamentos e follow-up de todas as propostas em aberto</div></div>
+        <div class="ri"><div class="rid"></div><div><strong>Tarde:</strong> Reativação da carteira — clientes 30, 60 e 90 dias sem locação</div></div>
+        <div class="ri"><div class="rid g"></div><div><strong>Fim do dia:</strong> Atualizar registros, CRM e agenda do dia seguinte</div></div>
+      </div>
+    </div>
+
+    <div class="rot">
+      <div class="roth" onclick="toggleRot(this)">
+        <div class="rotd" style="background:var(--ylw)"></div>
+        <div><div class="rott">Sábado — Até 12h00</div><div class="rots">Operacional e revisão</div></div>
+        <i class="fas fa-chevron-down rota"></i>
+      </div>
+      <div class="rotb">
+        <div class="ri"><div class="rid" style="background:var(--ylw)"></div><div>Revisão de materiais da loja e pátio</div></div>
+        <div class="ri"><div class="rid" style="background:var(--ylw)"></div><div>Conferência e inventário dos equipamentos</div></div>
+        <div class="ri"><div class="rid" style="background:var(--ylw)"></div><div>Verificação de equipamentos em manutenção</div></div>
+        <div class="ri"><div class="rid" style="background:var(--ylw)"></div><div>Separação de equipamentos para entregas da próxima semana</div></div>
+        <div class="ri"><div class="rid g"></div><div>Organização operacional geral da loja</div></div>
+      </div>
+    </div>
+
+    <div class="sec">Ordem de Prioridade Diária</div>
+    <div class="card">
+      <div class="step" style="padding-top:0;">
+        <div style="font-family:'Anton',sans-serif;font-size:20px;color:var(--grn);width:30px;flex-shrink:0;text-align:center;">1°</div>
+        <div><div class="stl" style="font-size:13px;">Prospecção em Campo</div><div class="std">Sair cedo. A visita presencial é o maior gerador de negócios da Trans Obra.</div></div>
+      </div>
+      <div class="step">
+        <div style="font-family:'Anton',sans-serif;font-size:20px;color:var(--blu);width:30px;flex-shrink:0;text-align:center;">2°</div>
+        <div><div class="stl" style="font-size:13px;">Follow-up de Orçamentos</div><div class="std">Nenhum orçamento esquecido. Ligar antes do cliente decidir com o concorrente.</div></div>
+      </div>
+      <div class="step">
+        <div style="font-family:'Anton',sans-serif;font-size:20px;color:var(--ylw);width:30px;flex-shrink:0;text-align:center;">3°</div>
+        <div><div class="stl" style="font-size:13px;">Contatos Internos</div><div class="std">Ligações e WhatsApp — construtoras, engenheiros, inativos.</div></div>
+      </div>
+      <div class="step" style="padding-bottom:0;border-bottom:none;">
+        <div style="font-family:'Anton',sans-serif;font-size:20px;color:var(--pur);width:30px;flex-shrink:0;text-align:center;">4°</div>
+        <div><div class="stl" style="font-size:13px;">Reativação de Carteira</div><div class="std">Clientes que já compraram são mais fáceis de fechar novamente.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METAS -->
+  <div class="tpg" id="t-metas">
+    <div class="card" style="background:rgba(76,175,125,.07);border:1px solid rgba(76,175,125,.22);text-align:center;padding:22px 14px;margin-top:14px;">
+      <div style="font-family:'Anton',sans-serif;font-size:9px;letter-spacing:3px;color:var(--grn);text-transform:uppercase;margin-bottom:5px;">Objetivo Principal</div>
+      <div style="font-family:'Anton',sans-serif;font-size:42px;color:var(--grn);letter-spacing:-1px;line-height:1;">R$ 70.000</div>
+      <div style="font-size:12px;color:var(--g);margin-top:5px;">faturamento em junho via prospecção ativa,<br>reativação e aumento de conversão</div>
+      <div style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="font-size:11px;color:var(--g)">Progresso atual</div>
+          <div style="font-family:'Anton',sans-serif;font-size:12px;color:var(--grn)">40,6% · R$ 28.400</div>
+        </div>
+        <div class="pbar" style="height:7px;"><div class="pfill" style="width:40.6%"></div></div>
+      </div>
+    </div>
+
+    <div class="sec">Metas Diárias</div>
+    <div class="card">
+      <div class="step" style="padding-top:0;">
+        <div style="font-size:22px;width:30px;flex-shrink:0;text-align:center;">🏗️</div>
+        <div style="flex:1"><div class="stl">4 Visitas em Obras</div><div class="std">Prospecção presencial com checklist completo em cada obra.</div><div style="margin-top:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--g);margin-bottom:4px;"><span>Hoje</span><span style="color:var(--grn)">2 / 4</span></div><div class="pbar"><div class="pfill" style="width:50%"></div></div></div></div>
+      </div>
+      <div class="step">
+        <div style="font-size:22px;width:30px;flex-shrink:0;text-align:center;">📞</div>
+        <div style="flex:1"><div class="stl">10 Contatos Internos</div><div class="std">Ligações e WhatsApp com construtoras, engenheiros e clientes antigos.</div><div style="margin-top:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--g);margin-bottom:4px;"><span>Hoje</span><span style="color:var(--blu)">6 / 10</span></div><div class="pbar"><div class="pfill b" style="width:60%"></div></div></div></div>
+      </div>
+      <div class="step" style="padding-bottom:0;border-bottom:none;">
+        <div style="font-size:22px;width:30px;flex-shrink:0;text-align:center;">📋</div>
+        <div style="flex:1"><div class="stl">100% Follow-up Orçamentos</div><div class="std">Nenhum orçamento enviado sem retorno. Obrigatório.</div><div style="margin-top:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--g);margin-bottom:4px;"><span>Hoje</span><span style="color:var(--ylw)">4 / 5</span></div><div class="pbar"><div class="pfill y" style="width:80%"></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="sec">Metas Semanais</div>
+    <div class="kgrid">
+      <div class="kpi"><div class="kl">Visitas</div><div class="kv g">20</div><div class="ks">4/dia × 5 dias</div><div class="pbar"><div class="pfill" style="width:40%"></div></div></div>
+      <div class="kpi"><div class="kl">Contatos</div><div class="kv b">50</div><div class="ks">10/dia × 5 dias</div><div class="pbar"><div class="pfill b" style="width:24%"></div></div></div>
+      <div class="kpi"><div class="kl">Reativações</div><div class="kv p">15</div><div class="ks">por semana</div><div class="pbar"><div class="pfill p" style="width:20%"></div></div></div>
+      <div class="kpi"><div class="kl">Conversão</div><div class="kv g">37%</div><div class="ks">orç → locação</div></div>
+    </div>
+
+    <div class="sec">Top Clientes — Junho</div>
+    <div class="card">
+      <div class="cr2"><div class="av">1</div><div style="flex:1"><div class="cn">Construtora Norte</div></div><div class="cv">R$ 12.800</div></div>
+      <div class="cr2"><div class="av">2</div><div style="flex:1"><div class="cn">Eng. Carlos Melo</div></div><div class="cv">R$ 7.400</div></div>
+      <div class="cr2"><div class="av">3</div><div style="flex:1"><div class="cn">JPF Construções</div></div><div class="cv">R$ 5.000</div></div>
+      <div class="cr2"><div class="av">4</div><div style="flex:1"><div class="cn">Construtora Horizonte</div></div><div class="cv">R$ 5.200</div></div>
+      <div class="cr2"><div class="av">5</div><div style="flex:1"><div class="cn">RG Empreendimentos</div></div><div class="cv">R$ 3.200</div></div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="tpg" id="t-check">
+    <div class="sec" style="margin-top:14px;">Checklist Diário</div>
+    <div class="card" id="chk-proc">
+      <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">Planejou obras a visitar no dia</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Realizou mínimo 4 visitas presenciais</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">📷 Foto de cada obra tirada</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">🔧 Equipamentos identificados</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">👤 Contato do responsável coletado</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">📝 Necessidade da obra registrada</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">📤 Apresentação comercial enviada</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">10 contatos internos realizados</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2 on"><i class="fas fa-check"></i></div><div class="ct done">Follow-up de todos os orçamentos</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Reativação de clientes inativos</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">CRM / registros do dia atualizados</div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="sec" style="margin-bottom:9px;">Checklist Sábado — Operacional</div>
+      <button onclick="resetChk('chk-sab')" style="background:none;border:1px solid var(--k4);border-radius:6px;color:var(--g);font-size:10px;padding:4px 9px;cursor:pointer;margin-bottom:9px;">Limpar</button>
+    </div>
+    <div class="card" id="chk-sab">
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Revisão de materiais da loja</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Conferência de equipamentos disponíveis</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Verificação de equipamentos em manutenção</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Atualização do inventário</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Separação de equipamentos para entregas</div></div>
+      <div class="ci" onclick="chk(this)"><div class="cb2"><i class="fas fa-check"></i></div><div class="ct">Organização operacional geral da loja</div></div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <div class="tpg" id="t-scripts">
+    <div class="sec" style="margin-top:14px;">Scripts de Abordagem</div>
+    <div class="card-k">
+      <div class="sbox">
+        <div class="slbl">🏗️ Abordagem em Obra — Primeiro Contato</div>
+        <div class="stxt">"Bom dia! Sou da Trans Obra, locadora de equipamentos para construção civil. Estou passando nas obras da área para conhecer as demandas. O senhor é o responsável? Quais equipamentos estão utilizando e tem alguma necessidade que eu possa ajudar?"</div>
+      </div>
+      <div class="sbox">
+        <div class="slbl">📲 WhatsApp — Primeira Mensagem</div>
+        <div class="stxt">"Olá, [Nome]! Sou [Seu Nome] da Trans Obra. Passamos na sua obra e gostaríamos de apresentar nossa locadora. Temos andaimes, betoneiras, elevadores e muito mais com entrega rápida e manutenção inclusa. Posso te enviar nosso catálogo?"</div>
+      </div>
+      <div class="sbox">
+        <div class="slbl">🔁 Reativação — 30 dias</div>
+        <div class="stxt">"Oi [Nome], tudo bem? Sou [Seu Nome] da Trans Obra. Faz um tempinho que não temos notícias. Recebemos novos equipamentos e estamos com ótima disponibilidade. Surgiu alguma necessidade nova na obra?"</div>
+      </div>
+      <div class="sbox">
+        <div class="slbl">🔁 Reativação — 60/90 dias</div>
+        <div class="stxt">"Olá [Nome]! Saudades! Estamos com condição especial essa semana para clientes antigos e pensei em você. Tem alguma obra nova em andamento? Posso passar aí pra conversar?"</div>
+      </div>
+    </div>
+
+    <div class="sec">Contorno de Objeções</div>
+    <div class="ocard" onclick="toggleObj(this)">
+      <div class="oq"><span class="oqi">❌</span><span>"Já tenho fornecedor de locação."</span></div>
+      <div class="oa">Ótimo! Com qual empresa? Muitos clientes nos procuram após problemas com atraso ou manutenção. Posso deixar meu contato para quando precisar de uma segunda opção mais ágil? Nossa entrega é em até 24h aqui na região.</div>
+    </div>
+    <div class="ocard" onclick="toggleObj(this)">
+      <div class="oq"><span class="oqi">❌</span><span>"Seu preço está mais caro."</span></div>
+      <div class="oa">Entendo. Quanto está pagando hoje? Na Trans Obra, o preço já inclui manutenção preventiva, substituição em caso de defeito e entrega. O custo real acaba sendo menor. Posso fazer um comparativo para você?</div>
+    </div>
+    <div class="ocard" onclick="toggleObj(this)">
+      <div class="oq"><span class="oqi">❌</span><span>"Agora não preciso, liga depois."</span></div>
+      <div class="oa">Claro! Posso te mandar nosso catálogo pelo WhatsApp para ter em mãos quando surgir a necessidade? Assim já fica meu contato guardado. Qual o melhor período para eu ligar, semana que vem?</div>
+    </div>
+    <div class="ocard" onclick="toggleObj(this)">
+      <div class="oq"><span class="oqi">❌</span><span>"Preciso ver com meu sócio/chefe."</span></div>
+      <div class="oa">Faz sentido! Posso preparar uma proposta formal com preço, prazo e condições para você apresentar? Assim fica mais fácil. Me passa o e-mail e mando ainda hoje.</div>
+    </div>
+    <div class="ocard" onclick="toggleObj(this)">
+      <div class="oq"><span class="oqi">❌</span><span>"Não tenho orçamento agora."</span></div>
+      <div class="oa">Entendo. E se eu deixar um orçamento sem compromisso para quando o orçamento liberar? Também temos condições de parcelamento. Vale conversar sobre o projeto para eu já deixar tudo preparado?</div>
+    </div>
+
+    <div class="sec">Gatilhos de Fechamento</div>
+    <div class="card">
+      <div class="step" style="padding-top:0;"><div style="font-size:18px;width:30px;flex-shrink:0;text-align:center;">⚡</div><div><div class="stl" style="font-size:13px;">Urgência Real</div><div class="std">"Tenho apenas 2 andaimes disponíveis essa semana. Se fecharmos hoje, garanto a entrega amanhã cedo."</div></div></div>
+      <div class="step"><div style="font-size:18px;width:30px;flex-shrink:0;text-align:center;">🤝</div><div><div class="stl" style="font-size:13px;">Compromisso Gradual</div><div class="std">"Podemos começar com um equipamento essa semana para você ver nossa qualidade e serviço?"</div></div></div>
+      <div class="step" style="padding-bottom:0;border-bottom:none;"><div style="font-size:18px;width:30px;flex-shrink:0;text-align:center;">🎯</div><div><div class="stl" style="font-size:13px;">Alternativa Fechada</div><div class="std">"Você prefere que eu entregue na segunda de manhã ou na terça à tarde?" — nunca "se quer".</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: RELATÓRIOS
+══════════════════════════════════════════ -->
+<div class="pg" id="pg-relat">
+  <div class="sec" style="margin-top:0;">Resumo — Junho 2025</div>
+  <div class="kgrid">
+    <div class="kpi"><div class="kl">Faturado</div><div class="kv g" style="font-size:20px;">R$28.4k</div><div class="ks">de R$ 70.000</div></div>
+    <div class="kpi"><div class="kl">% Meta</div><div class="kv y">40,6%</div><div class="ks">27 dias restantes</div></div>
+    <div class="kpi"><div class="kl">Visitas</div><div class="kv">8</div><div class="ks">na semana</div></div>
+    <div class="kpi"><div class="kl">Conversão</div><div class="kv g">37%</div><div class="ks">orç → locação</div></div>
+  </div>
+
+  <div class="sec">Faturamento por Semana</div>
+  <div class="card">
+    <div class="prow"><div class="plbl">Semana 1</div><div class="ptrk"><div class="pf" style="width:22%"></div></div><div class="pval" style="color:var(--grn)">R$7k</div></div>
+    <div class="prow"><div class="plbl">Semana 2</div><div class="ptrk"><div class="pf" style="width:42%"></div></div><div class="pval" style="color:var(--grn)">R$14k</div></div>
+    <div class="prow"><div class="plbl">Semana 3</div><div class="ptrk"><div class="pf" style="width:22%"></div></div><div class="pval" style="color:var(--grn)">R$7.4k</div></div>
+    <div class="prow"><div class="plbl">Semana 4</div><div class="ptrk"><div class="pf" style="width:0%;background:var(--k4)"></div></div><div class="pval" style="color:var(--g)">—</div></div>
+  </div>
+
+  <div class="sec">Performance Comercial</div>
+  <div class="card">
+    <div class="prow"><div class="plbl">Visitas</div><div class="ptrk"><div class="pf" style="width:40%"></div></div><div class="pval" style="color:var(--grn)">8/20</div></div>
+    <div class="prow"><div class="plbl">Contatos</div><div class="ptrk"><div class="pf b" style="width:24%;background:var(--blu)"></div></div><div class="pval" style="color:var(--blu)">12/50</div></div>
+    <div class="prow"><div class="plbl">Reativações</div><div class="ptrk"><div class="pf p" style="width:20%;background:var(--pur)"></div></div><div class="pval" style="color:var(--pur)">3/15</div></div>
+    <div class="prow"><div class="plbl">Orçamentos</div><div class="ptrk"><div class="pf y" style="width:75%;background:var(--ylw)"></div></div><div class="pval" style="color:var(--ylw)">15</div></div>
+  </div>
+
+  <div class="sec">Top Clientes — Junho</div>
+  <div class="card">
+    <div class="cr2"><div class="av" style="font-family:'DM Sans';font-size:12px;font-weight:700;">🥇</div><div style="flex:1"><div class="cn">Construtora Norte</div></div><div class="cv">R$ 12.800</div></div>
+    <div class="cr2"><div class="av" style="font-family:'DM Sans';font-size:12px;font-weight:700;">🥈</div><div style="flex:1"><div class="cn">Eng. Carlos Melo</div></div><div class="cv">R$ 7.400</div></div>
+    <div class="cr2"><div class="av" style="font-family:'DM Sans';font-size:12px;font-weight:700;">🥉</div><div style="flex:1"><div class="cn">Construtora Horizonte</div></div><div class="cv">R$ 5.200</div></div>
+    <div class="cr2"><div class="av">4</div><div style="flex:1"><div class="cn">JPF Construções</div></div><div class="cv">R$ 5.000</div></div>
+    <div class="cr2"><div class="av">5</div><div style="flex:1"><div class="cn">RG Empreendimentos</div></div><div class="cv">R$ 3.200</div></div>
+  </div>
+
+  <div class="sec">Falta para Bater a Meta</div>
+  <div class="card" style="background:rgba(229,57,53,.07);border-color:rgba(229,57,53,.2);text-align:center;padding:18px 14px;">
+    <div style="font-family:'Anton',sans-serif;font-size:36px;color:var(--red);letter-spacing:-1px;">R$ 41.600</div>
+    <div style="font-size:12px;color:var(--g);margin-top:4px;">faltam · em 27 dias úteis restantes</div>
+    <div style="font-family:'Anton',sans-serif;font-size:14px;color:var(--ylw);margin-top:10px;">≈ R$ 1.541 / dia</div>
+    <div style="font-size:11px;color:var(--g);margin-top:2px;">ritmo necessário para bater a meta</div>
+  </div>
+</div>
+
+<!-- ══ BOTTOM NAV ══ -->
+<nav class="nav">
+  <button class="nb on" id="nb-home" onclick="goPage('home')"><i class="fas fa-chart-line"></i>Dashboard<div class="pip"></div></button>
+  <button class="nb" id="nb-obras" onclick="goPage('obras')"><i class="fas fa-hard-hat"></i>Obras<div class="pip"></div></button>
+  <button class="nb" id="nb-clientes" onclick="goPage('clientes')"><i class="fas fa-users"></i>Clientes<div class="pip"></div></button>
+  <button class="nb" id="nb-agenda" onclick="goPage('agenda')"><i class="fas fa-calendar-alt"></i>Agenda<div class="pip"></div></button>
+  <button class="nb" id="nb-processo" onclick="goPage('processo')"><i class="fas fa-route"></i>Processo<div class="pip"></div></button>
+  <button class="nb" id="nb-relat" onclick="goPage('relat')"><i class="fas fa-chart-bar"></i>Relatórios<div class="pip"></div></button>
+</nav>
+
+<!-- ══ FAB ══ -->
+<button class="fab" onclick="openModal('m-visita')"><i class="fas fa-plus"></i></button>
+
+<!-- ══════════ MODAIS ══════════ -->
+
+<!-- NOVA VISITA -->
+<div class="modal" id="m-visita">
+  <div class="mbox">
+    <div class="mhandle"></div>
+    <div class="mttl">📍 Nova Visita em Obra</div>
+    <div class="fg"><label class="fl2">Nome da Obra / Construtora</label><input class="fi" placeholder="Ex: Construtora Norte"></div>
+    <div class="fg"><label class="fl2">Endereço</label><input class="fi" placeholder="Rua, número, bairro"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl2">Contato</label><input class="fi" placeholder="Nome"></div>
+      <div class="fg"><label class="fl2">Telefone</label><input class="fi" type="tel" placeholder="(83) 9..."></div>
+    </div>
+    <div class="fg"><label class="fl2">Equipamentos Identificados</label><input class="fi" placeholder="Andaime, betoneira, elevador..."></div>
+    <div class="fg"><label class="fl2">Necessidade / Observação</label><input class="fi" placeholder="Demanda da obra"></div>
+    <div class="photo-area" onclick="showToast('Câmera aberta')"><i class="fas fa-camera"></i><span>Tirar foto da obra</span></div>
+    <button class="btn btn-p" onclick="saveVisita()">REGISTRAR VISITA</button>
+    <button class="btn btn-o" onclick="closeModal('m-visita')">Cancelar</button>
+  </div>
+</div>
+
+<!-- NOVO CLIENTE -->
+<div class="modal" id="m-cliente">
+  <div class="mbox">
+    <div class="mhandle"></div>
+    <div class="mttl">👤 Novo Cliente</div>
+    <div class="fg"><label class="fl2">Empresa / Nome</label><input class="fi" placeholder="Razão social ou nome"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl2">Responsável</label><input class="fi" placeholder="Nome"></div>
+      <div class="fg"><label class="fl2">Telefone</label><input class="fi" type="tel" placeholder="(83) 9..."></div>
+    </div>
+    <div class="fg"><label class="fl2">Segmento</label><select class="fi"><option>Construtora</option><option>Engenheiro</option><option>Empreiteira</option><option>Prefeitura</option><option>Outro</option></select></div>
+    <div class="frow">
+      <div class="fg"><label class="fl2">CNPJ</label><input class="fi" placeholder="00.000.000/0001-00"></div>
+      <div class="fg"><label class="fl2">E-mail</label><input class="fi" type="email" placeholder="email@"></div>
+    </div>
+    <div class="fg"><label class="fl2">Observações</label><input class="fi" placeholder="Notas sobre o cliente"></div>
+    <button class="btn btn-p" onclick="saveCli()">CADASTRAR CLIENTE</button>
+    <button class="btn btn-o" onclick="closeModal('m-cliente')">Cancelar</button>
+  </div>
+</div>
+
+<!-- DETALHE VISITA -->
+<div class="modal" id="m-vdet">
+  <div class="mbox">
+    <div class="mhandle"></div>
+    <div class="mttl">📋 Construtora Norte</div>
+    <div style="font-size:12px;color:var(--g);margin-bottom:13px;">R. das Palmeiras, 1200 · Visitado 08:30</div>
+    <div class="card-k" style="margin-bottom:11px;">
+      <div style="font-size:10px;color:var(--g);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;">Contato</div>
+      <div style="font-size:14px;font-weight:700;">Ricardo Souza</div>
+      <div style="font-size:12px;color:var(--g);">(83) 99801-2233</div>
+    </div>
+    <div class="card-k" style="margin-bottom:11px;">
+      <div style="font-size:10px;color:var(--g);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;">Necessidade</div>
+      <div style="font-size:13px;">Andaime fachadeiro 120m², betoneira 400L</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="showToast('WhatsApp Ricardo aberto')" class="btn btn-o" style="flex:1;margin:0;font-size:12px;"><i class="fab fa-whatsapp" style="color:#25D366;margin-right:5px"></i>WhatsApp</button>
+      <button onclick="showToast('Orçamento aberto')" class="btn btn-p" style="flex:1;margin:0;font-size:12px;">Orçamento</button>
+    </div>
+    <button class="btn btn-o" onclick="closeModal('m-vdet')" style="margin-top:8px;">Fechar</button>
+  </div>
+</div>
+
+<!-- NOVO COMPROMISSO -->
+<div class="modal" id="m-agenda">
+  <div class="mbox">
+    <div class="mhandle"></div>
+    <div class="mttl">📅 Novo Compromisso</div>
+    <div class="fg"><label class="fl2">Título</label><input class="fi" placeholder="Ex: Visita Construtora..."></div>
+    <div class="frow">
+      <div class="fg"><label class="fl2">Data</label><input class="fi" type="date"></div>
+      <div class="fg"><label class="fl2">Horário</label><input class="fi" type="time"></div>
+    </div>
+    <div class="fg"><label class="fl2">Tipo</label><select class="fi"><option>Visita em obra</option><option>Ligação</option><option>Reunião</option><option>Follow-up</option><option>Reativação</option></select></div>
+    <div class="fg"><label class="fl2">Observação</label><input class="fi" placeholder="Detalhes..."></div>
+    <button class="btn btn-p" onclick="saveAgenda()">SALVAR COMPROMISSO</button>
+    <button class="btn btn-o" onclick="closeModal('m-agenda')">Cancelar</button>
+  </div>
+</div>
+
+<script>
+/* ── PAGES ── */
+function goPage(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  document.getElementById('nb-'+name).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ── TABS (PROCESSO) ── */
+function showTab(id, btn, step){
+  document.querySelectorAll('.tpg').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  else{
+    // find tab by id mapping
+    const map={
+      't-funil':0,'t-etapas':1,'t-rotina':2,'t-metas':3,'t-check':4,'t-scripts':5
+    };
+    document.querySelectorAll('.tab')[map[id]]?.classList.add('on');
+  }
+}
+
+/* ── MODAL ── */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+/* ── CHECKLIST ── */
+function chk(el){
+  const b=el.querySelector('.cb2'), t=el.querySelector('.ct');
+  b.classList.toggle('on'); t.classList.toggle('done');
+}
+function resetChk(id){
+  document.querySelectorAll('#'+id+' .cb2').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#'+id+' .ct').forEach(t=>t.classList.remove('done'));
+}
+
+/* ── ROTINA ACORDEÃO ── */
+function toggleRot(hdr){
+  const body=hdr.nextElementSibling;
+  const arrow=hdr.querySelector('.rota');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+/* ── OBJEÇÕES ── */
+function toggleObj(card){
+  card.querySelector('.oa').classList.toggle('open');
+}
+
+/* ── FILTRAR CLIENTES ── */
+function filterCli(v){
+  document.querySelectorAll('#lista-cli .cr2').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(v.toLowerCase())?'':'none';
+  });
+}
+
+/* ── SAVES ── */
+function saveVisita(){closeModal('m-visita');showToast('✅ Visita registrada!');}
+function saveCli(){closeModal('m-cliente');showToast('✅ Cliente cadastrado!');}
+function saveAgenda(){closeModal('m-agenda');showToast('✅ Compromisso salvo!');}
+
+/* ── DATA ── */
+(function(){
+  const dd=['DOMINGO','SEGUNDA-FEIRA','TERÇA-FEIRA','QUARTA-FEIRA','QUINTA-FEIRA','SEXTA-FEIRA','SÁBADO'];
+  const mm=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+  const d=new Date();
+  const el=document.getElementById('wdate');
+  if(el) el.textContent=dd[d.getDay()]+', '+d.getDate()+' DE '+mm[d.getMonth()];
+  const hj=document.getElementById('hj-data');
+  const mms=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  if(hj) hj.textContent=d.getDate()+' '+mms[d.getMonth()];
+})();
+
+/* ── ANIMATE BARS ── */
+setTimeout(()=>{
+  document.querySelectorAll('.pfill,.pf,.ms-fill').forEach(b=>{
+    const w=b.style.width;b.style.width='0';
+    setTimeout(()=>b.style.width=w,80);
+  });
+},250);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
